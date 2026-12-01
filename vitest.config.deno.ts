@@ -5,6 +5,12 @@ export default defineConfig({
     include: ["tests/deno/**/*.test.ts"],
     testTimeout: 30000,
     hookTimeout: 30000,
+    server: {
+      deps: {
+        // Vite strips the `node:` prefix and newer Deno no longer resolves bare `sqlite` - load the driver natively
+        external: [/mod\.ts$/],
+      },
+    },
   },
   resolve: {
     alias: {

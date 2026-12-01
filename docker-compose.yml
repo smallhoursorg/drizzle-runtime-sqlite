@@ -1,21 +1,21 @@
 services:
-  # Deno 2.6.0 (first version with stmt.columns - minimum supported)
-  test-deno-2.6:
-    build:
-      context: .
-      dockerfile: Dockerfile.deno
-      args:
-        DENO_VERSION: "2.6.0"
-    working_dir: /app
-    command: deno run -A npm:vitest run --config vitest.config.deno.ts
-
-  # Deno 2.7.2 (current target)
+  # Deno 2.7.2 (minimum supported)
   test-deno-2.7:
     build:
       context: .
       dockerfile: Dockerfile.deno
       args:
         DENO_VERSION: "2.7.2"
+    working_dir: /app
+    command: deno run -A npm:vitest run --config vitest.config.deno.ts
+
+  # Deno 2.9.8 (current)
+  test-deno-2.9:
+    build:
+      context: .
+      dockerfile: Dockerfile.deno
+      args:
+        DENO_VERSION: "2.9.8"
     working_dir: /app
     command: deno run -A npm:vitest run --config vitest.config.deno.ts
 

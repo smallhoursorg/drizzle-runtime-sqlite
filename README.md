@@ -9,7 +9,7 @@ Drizzle ORM adapter for Deno's built-in `node:sqlite` module.
 {
   "imports": {
     "@hotsauce/drizzle-runtime-sqlite": "jsr:@hotsauce/drizzle-runtime-sqlite@^0.1.0",
-    "drizzle-orm": "npm:drizzle-orm@^0.45.0"
+    "drizzle-orm": "npm:drizzle-orm@^0.45.2"
   }
 }
 ```
@@ -68,14 +68,16 @@ const driver = await createDrizzleKitDriver({ url: "./database.db" });
 
 ## Requirements
 
-- Deno 2.6.0+ (first version with `stmt.columns()` support)
-  - Deno 2.7.0+: Full functionality with `setReturnArrays`
+- drizzle-orm 0.45.2+ (0.45.x only). drizzle-orm 1.0 changes the `sqlite-proxy` API this package builds on and ships its own `drizzle-orm/node-sqlite` driver - use that instead.
+- Deno 2.7.0+
 - Node.js 22.16+ or 24.0+ (for full functionality)
   - Node 22.5.0-22.15.x: Works, but join queries may return incorrect column ordering due to missing `setReturnArrays`
 
+CI tests Deno 2.7.2 and 2.9.8, and the latest Node.js 22 and 24.
+
 ## Limitations
 
-### Join Column Ordering (Deno < 2.7 / Node < 22.16)
+### Join Column Ordering (Node < 22.16)
 
 Without the `setReturnArrays` API, this driver falls back to converting object rows to arrays using column metadata. This can produce incorrect results for joins that select columns with duplicate names:
 
@@ -87,12 +89,11 @@ const result = await db
   .innerJoin(posts, eq(users.id, posts.userId));
 ```
 
-**Solution:** Use Deno 2.7+ or Node.js 22.16+/24+, which support the `setReturnArrays` API for correct ordering.
+**Solution:** Use Node.js 22.16+/24+ (or Deno 2.7+), which support the `setReturnArrays` API for correct ordering.
 
 | Runtime | `stmt.columns()` | `setReturnArrays` | Status |
 |---------|------------------|-------------------|--------|
-| Deno < 2.6 | ❌ | ❌ | Not supported |
-| Deno 2.6.x | ✅ | ❌ | Works (join limitations) |
+| Deno < 2.7 | – | – | Not supported |
 | Deno 2.7+ | ✅ | ✅ | Full support |
 | Node < 22.5 | ❌ | ❌ | Not supported |
 | Node 22.5-22.15 | ✅ | ❌ | Works (join limitations) |
@@ -185,11 +186,11 @@ Tests run in Docker containers to ensure consistent environments.
 # Clone Drizzle's shared test suite (required)
 make clone-repo
 
-# Run Deno 2.7.2 tests (default)
-make test-deno-2.7
+# Run Deno 2.9.8 tests (current)
+make test-deno-2.9
 
-# Run Deno 2.6.0 tests (minimum supported)
-make test-deno-2.6
+# Run Deno 2.7.2 tests (minimum supported)
+make test-deno-2.7
 
 # Run Node 22 tests
 make test-node22

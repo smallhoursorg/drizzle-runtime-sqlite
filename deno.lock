@@ -9,7 +9,7 @@
     "jsr:@std/fs@0.223": "0.223.0",
     "jsr:@std/io@0.223": "0.223.0",
     "jsr:@std/path@0.223": "0.223.0",
-    "npm:drizzle-orm@0.45.1": "0.45.1",
+    "npm:drizzle-orm@0.45.4": "0.45.4",
     "npm:typescript@^5.4.0": "5.9.3",
     "npm:vitest@^1.6.0": "1.6.1"
   },
@@ -414,8 +414,8 @@
     "diff-sequences@29.6.3": {
       "integrity": "sha512-EjePK1srD3P08o2j4f0ExnylqRs5B9tJjcp9t1krH2qRi8CCdsYfwe9JgSLurFBWwq4uOlipzfk5fHNvwFKr8Q=="
     },
-    "drizzle-orm@0.45.1": {
-      "integrity": "sha512-Te0FOdKIistGNPMq2jscdqngBRfBpC8uMFVwqjf6gtTVJHIQ/dosgV/CLBU2N4ZJBsXL5savCba9b0YJskKdcA=="
+    "drizzle-orm@0.45.4": {
+      "integrity": "sha512-NiM1YZpJ2UxyeE67DpDDZ+Tsw4YLX3trSlkNT7Tm9eKoUNb1LvaAaQzXgYQsWs+AQ9TUmmwMmBOCXuqqxUWKKQ=="
     },
     "esbuild@0.21.5": {
       "integrity": "sha512-mg3OPMV4hXywwpoDxu3Qda5xCKQi+vCTZq8S9J/EpkhB2HzKXq4SNFZE3+NK93JYxc8VMSep+lOUSC/RVKaBqw==",
@@ -751,12 +751,12 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:drizzle-orm@0.45.1",
+      "npm:drizzle-orm@0.45.4",
       "npm:vitest@^1.6.0"
     ],
     "packageJson": {
       "dependencies": [
-        "npm:drizzle-orm@0.45.1",
+        "npm:drizzle-orm@0.45.4",
         "npm:typescript@^5.4.0",
         "npm:vitest@^1.6.0"
       ]
